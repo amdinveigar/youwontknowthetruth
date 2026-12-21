@@ -32,6 +32,17 @@ button{font-family:inherit}
 .red{color:var(--red)}.green{color:var(--green)}.muted{color:#555}
 .subject{display:grid;grid-template-columns:150px 1fr;gap:20px;border:1px solid var(--line);background:var(--panel);padding:15px;margin-bottom:15px}
 .subject img{width:100%;aspect-ratio:1/1;object-fit:cover;border:1px solid #392020;filter:saturate(.8) contrast(1.1)}
+.subject img{transform-origin:50% 55%;animation:subjectSway var(--sway-duration,5.2s) ease-in-out var(--sway-delay,0s) infinite;will-change:transform;cursor:pointer}
+.subject img:hover{filter:saturate(1.15) contrast(1.2) brightness(1.08)}
+@keyframes subjectSway{0%,100%{transform:rotate(-2.2deg) translateX(-2px)}50%{transform:rotate(2.2deg) translateX(2px)}}
+.jumpscare-overlay{position:fixed;inset:0;z-index:9999;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden;animation:scareFlash .12s steps(2,end) 3}
+.jumpscare-overlay img{width:100%;height:100%;object-fit:cover;animation:scareShake .07s linear infinite;filter:contrast(1.5) saturate(1.35)}
+.jumpscare-overlay::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,0,0,.12) 0 2px,transparent 2px 5px);mix-blend-mode:screen}
+.jumpscare-message{position:absolute;z-index:2;left:0;right:0;bottom:7%;text-align:center;color:#fff;font-size:clamp(22px,5vw,58px);font-weight:bold;letter-spacing:3px;text-shadow:4px 0 #b00000,-4px 0 #b00000,0 0 18px #f00;animation:messageGlitch .13s steps(2,end) infinite}
+@keyframes scareShake{0%{transform:translate(0,0) scale(1.08)}25%{transform:translate(-12px,8px) scale(1.13)}50%{transform:translate(10px,-9px) scale(1.1)}75%{transform:translate(-8px,-5px) scale(1.14)}100%{transform:translate(7px,10px) scale(1.08)}}
+@keyframes scareFlash{0%,100%{opacity:1}50%{opacity:.65}}
+@keyframes messageGlitch{0%{transform:translateX(-2px);opacity:1}50%{transform:translateX(3px);opacity:.75}100%{transform:translateX(0);opacity:1}}
+@media(prefers-reduced-motion:reduce){.subject img{animation:none}.jumpscare-overlay img,.jumpscare-message{animation:none}}
 .subject-info{min-width:0}.subject-id{color:var(--dim);font-size:10px;letter-spacing:2px}
 .subject-name{color:#bbb;font-size:16px;margin:10px 0}
 .subject-description{color:#777;font-size:11px;line-height:1.9}
@@ -63,7 +74,7 @@ button{font-family:inherit}
 <header class="header">
   <div class="system-label">VEIGAR MULTIVERSAL ARCHIVE // V.M.A.</div>
   <h1 class="logo blink">V.M.A.</h1>
-  <div class="subtitle">MULTIVERSAL RECORD SYSTEM<br>BUILD: 6161.1<br>SYSTEM ORIGIN: UNKNOWN</div>
+  <div class="subtitle">MULTIVERSAL RECORD SYSTEM<br>BUILD: 6161.2<br>SYSTEM ORIGIN: UNKNOWN</div>
   <div class="connection">CONNECTION: <span>ESTABLISHED</span> DATABASE: <span>PARTIALLY RECOVERED</span> SECURITY: <span>UNSTABLE</span></div>
 </header>
 <div class="layout">
@@ -148,7 +159,7 @@ button{font-family:inherit}
   </div>
 
   <div class="subject">
-    <img src="assets/angry.jpg" alt="Angry Veigarchik">
+    <img src="assets/angry.jpg" alt="Angry Veigarchik" onclick="triggerJumpscare(this)" title="НЕ НАЖИМАТЬ">
     <div class="subject-info"><div class="subject-id">SUBJECT // 009</div><div class="subject-name">ANGRY</div>
       <div class="subject-description">Субъект демонстрирует выраженную раздражительность. Речь содержит частую ненормативную лексику; реакция на внешние раздражители непропорционально резкая.</div>
       <div class="subject-status">STATUS: UNSTABLE</div>
@@ -218,7 +229,7 @@ RECOVERED MESSAGE:
 </section>
 </main>
 </div>
-<footer class="footer">V.M.A. // MULTIVERSAL RECORD SYSTEM<br>BUILD 6161.1<br><span class="blink">SOME RECORDS ARE NOT MEANT TO BE FOUND.</span></footer>
+<footer class="footer">V.M.A. // MULTIVERSAL RECORD SYSTEM<br>BUILD 6161.2<br><span class="blink">SOME RECORDS ARE NOT MEANT TO BE FOUND.</span></footer>
 </div>
 <script>
 function showView(id,button){
@@ -233,6 +244,39 @@ function showView(id,button){
   }
 }
 function toggleExtra(id){document.getElementById(id).classList.toggle("open")}
+
+// Каждая фотография получает собственный ритм покачивания.
+document.querySelectorAll("#subjects .subject img").forEach((img,index)=>{
+  img.style.setProperty("--sway-duration",(4.6+index*0.73)+"s");
+  img.style.setProperty("--sway-delay",(-index*0.61)+"s");
+});
+
+function triggerJumpscare(image){
+  if(document.querySelector(".jumpscare-overlay")) return;
+  const overlay=document.createElement("div");
+  overlay.className="jumpscare-overlay";
+  overlay.setAttribute("role","dialog");
+  overlay.setAttribute("aria-label","ANGRY jumpscare");
+  const enlarged=document.createElement("img");
+  enlarged.src=image.getAttribute("src");
+  enlarged.alt="Angry Veigarchik";
+  const message=document.createElement("div");
+  message.className="jumpscare-message";
+  message.textContent="ТЫ ЧЕГО УСТАВИЛСЯ?!";
+  overlay.append(enlarged,message);
+  document.body.appendChild(overlay);
+  document.body.style.overflow="hidden";
+  const close=()=>{
+    if(!overlay.isConnected) return;
+    overlay.remove();
+    document.body.style.overflow="";
+    document.removeEventListener("keydown",onKey);
+  };
+  const onKey=(event)=>{if(event.key==="Escape") close()};
+  document.addEventListener("keydown",onKey);
+  overlay.addEventListener("click",close,{once:true});
+  window.setTimeout(close,1700);
+}
 let visits=Number(localStorage.getItem("vma_visits")||0)+1;
 localStorage.setItem("vma_visits",visits);
 document.getElementById("null-count").textContent=localStorage.getItem("vma_null_requests")||0;
