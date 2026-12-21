@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -29,12 +28,30 @@ button{font-family:inherit}
 .card{border:1px solid var(--line);background:var(--panel);padding:17px;margin-bottom:12px}
 .card-title{color:#aaa;font-size:12px;letter-spacing:1px}
 .card-meta{color:#555;font-size:10px;margin-top:8px;line-height:1.8}
-.red{color:var(--red)}.green{color:var(--green)}.muted{color:#555}
 .subject{display:grid;grid-template-columns:150px 1fr;gap:20px;border:1px solid var(--line);background:var(--panel);padding:15px;margin-bottom:15px}
 .subject img{width:100%;aspect-ratio:1/1;object-fit:cover;border:1px solid #392020;filter:saturate(.8) contrast(1.1)}
 .subject img{transform-origin:50% 55%;animation:subjectSway var(--sway-duration,5.2s) ease-in-out var(--sway-delay,0s) infinite;will-change:transform;cursor:pointer}
 .subject img:hover{filter:saturate(1.15) contrast(1.2) brightness(1.08)}
 @keyframes subjectSway{0%,100%{transform:rotate(-2.2deg) translateX(-2px)}50%{transform:rotate(2.2deg) translateX(2px)}}
+
+/* WORLD BREACH */
+.world-breach-overlay{position:fixed;inset:0;z-index:10000;background:#020000;display:flex;align-items:center;justify-content:center;overflow:hidden;animation:breachOpen .35s steps(2,end) both}
+.world-breach-overlay::before{content:"";position:absolute;inset:-10%;z-index:2;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 5px,rgba(255,0,0,.16) 6px 7px,transparent 8px 11px);mix-blend-mode:screen;animation:breachScan .16s steps(2,end) infinite}
+.world-breach-overlay::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(90deg,transparent 0 14%,rgba(255,0,0,.25) 14.2% 14.8%,transparent 15% 61%,rgba(255,255,255,.12) 61.2% 61.5%,transparent 62%),repeating-linear-gradient(0deg,transparent 0 23px,rgba(180,0,0,.13) 24px 25px);animation:breachTear .22s steps(2,end) infinite}
+.world-breach-image{width:min(72vw,680px);height:min(72vh,680px);object-fit:contain;filter:grayscale(1) contrast(1.7) sepia(.35) hue-rotate(300deg);animation:breachImage .19s steps(2,end) infinite;box-shadow:0 0 90px rgba(160,0,0,.22)}
+.world-breach-top{position:absolute;top:5%;left:5%;right:5%;z-index:4;color:#b52b2b;font-size:clamp(10px,2vw,15px);letter-spacing:3px;text-align:center;text-shadow:0 0 12px #f00}
+.world-breach-bottom{position:absolute;left:5%;right:5%;bottom:6%;z-index:4;text-align:center;color:#ddd;text-shadow:0 0 12px #f00}
+.world-breach-integrity{font-size:clamp(22px,5vw,48px);font-weight:bold;letter-spacing:4px;color:#e33;animation:breachText .2s steps(2,end) infinite}
+.world-breach-message{margin-top:18px;font-size:clamp(10px,2vw,15px);line-height:2.1;letter-spacing:1px;color:#aaa}
+.world-breach-overlay.closing{animation:breachClose .65s steps(3,end) forwards}
+@keyframes breachOpen{0%{opacity:0;transform:scale(1.08);filter:brightness(5)}35%{opacity:1;transform:translateX(-8px) scale(1)}100%{opacity:1;transform:none}}
+@keyframes breachClose{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.94);filter:brightness(0)}}
+@keyframes breachImage{0%{transform:translate(0,0) skewX(0)}25%{transform:translate(-9px,3px) skewX(-2deg)}50%{transform:translate(7px,-4px) skewX(3deg)}75%{transform:translate(-3px,-2px) skewX(-1deg)}100%{transform:translate(4px,3px)}}
+@keyframes breachScan{0%{transform:translateY(-8px);opacity:.35}100%{transform:translateY(8px);opacity:.8}}
+@keyframes breachTear{0%{clip-path:inset(8% 0 78% 0);transform:translateX(9px)}25%{clip-path:inset(38% 0 48% 0);transform:translateX(-12px)}50%{clip-path:inset(67% 0 19% 0);transform:translateX(6px)}75%{clip-path:inset(17% 0 70% 0);transform:translateX(-4px)}100%{clip-path:inset(48% 0 39% 0);transform:translateX(10px)}}
+@keyframes breachText{0%,100%{opacity:1;transform:translateX(0)}50%{opacity:.55;transform:translateX(3px)}}
+@media(prefers-reduced-motion:reduce){.world-breach-overlay,.world-breach-overlay *{animation:none!important}}
+
 .jumpscare-overlay{position:fixed;inset:0;z-index:9999;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden;animation:scareFlash .12s steps(2,end) 3}
 .jumpscare-overlay img{width:100%;height:100%;object-fit:cover;animation:scareShake .07s linear infinite;filter:contrast(1.5) saturate(1.35)}
 .jumpscare-overlay::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,0,0,.12) 0 2px,transparent 2px 5px);mix-blend-mode:screen}
@@ -43,6 +60,7 @@ button{font-family:inherit}
 @keyframes scareFlash{0%,100%{opacity:1}50%{opacity:.65}}
 @keyframes messageGlitch{0%{transform:translateX(-2px);opacity:1}50%{transform:translateX(3px);opacity:.75}100%{transform:translateX(0);opacity:1}}
 @media(prefers-reduced-motion:reduce){.subject img{animation:none}.jumpscare-overlay img,.jumpscare-message{animation:none}}
+
 .subject-info{min-width:0}.subject-id{color:var(--dim);font-size:10px;letter-spacing:2px}
 .subject-name{color:#bbb;font-size:16px;margin:10px 0}
 .subject-description{color:#777;font-size:11px;line-height:1.9}
@@ -74,106 +92,80 @@ button{font-family:inherit}
 <header class="header">
   <div class="system-label">VEIGAR MULTIVERSAL ARCHIVE // V.M.A.</div>
   <h1 class="logo blink">V.M.A.</h1>
-  <div class="subtitle">MULTIVERSAL RECORD SYSTEM<br>BUILD: 6161.2<br>SYSTEM ORIGIN: UNKNOWN</div>
+  <div class="subtitle">MULTIVERSAL RECORD SYSTEM<br>BUILD: 6161.3<br>SYSTEM ORIGIN: UNKNOWN</div>
   <div class="connection">CONNECTION: <span>ESTABLISHED</span> DATABASE: <span>PARTIALLY RECOVERED</span> SECURITY: <span>UNSTABLE</span></div>
 </header>
 <div class="layout">
 <aside class="sidebar">
   <div class="sidebar-title">DIRECTORY</div>
   <nav>
-    <button class="nav-button active" onclick="showView('root',this)">00 / ROOT</button>
-    <button class="nav-button" onclick="showView('earth',this)">01 / EARTH REGISTRY</button>
-    <button class="nav-button" onclick="showView('subjects',this)">02 / SUBJECTS</button>
-    <button class="nav-button" onclick="showView('incident',this)">03 / INCIDENT 6161</button>
-    <button class="nav-button" onclick="showView('sync',this)">04 / SYNCHRONIZATION</button>
-    <button class="nav-button" onclick="showView('protocol',this)">05 / COMMUNICATION</button>
-    <button class="nav-button" onclick="showView('null',this)">13 / NULL DIRECTORY</button>
+    <button class="nav-button active" onclick="showView('root',this)">00 — ROOT DIRECTORY</button>
+    <button class="nav-button" onclick="showView('earths',this)">01 — EARTH REGISTRY</button>
+    <button class="nav-button" onclick="showView('subjects',this)">02 — SUBJECT DATABASE</button>
+    <button class="nav-button" onclick="showView('incident',this)">03 — INCIDENT 6161</button>
+    <button class="nav-button" onclick="showView('sync',this)">04 — SYNCHRONIZATION</button>
+    <button class="nav-button" onclick="showView('protocol',this)">05 — COMMUNICATION PROTOCOL</button>
+    <button class="nav-button" onclick="showView('null',this)">13 — NULL DIRECTORY</button>
   </nav>
-  <div class="card-meta" style="margin-top:20px">SESSION ID: 6161<br>ACCESS LEVEL: LIMITED<br>VISITOR: UNREGISTERED</div>
 </aside>
 <main class="main-panel">
 <section class="view active" id="root">
   <div class="panel-heading">ROOT DIRECTORY</div>
-  <div class="panel-description">Добро пожаловать в систему V.M.A.<br>Часть информации была повреждена во время последней синхронизации.<br><br>Рекомендуется изучить доступные записи перед попыткой восстановления данных.</div>
-  <div class="card"><div class="card-title">DATABASE OVERVIEW</div><div class="card-meta">
-    REGISTERED EARTHS: <span class="red">UNKNOWN</span><br>
-    IDENTIFIED SUBJECTS: <span class="red">06</span><br>
-    ACTIVE CONNECTIONS: <span class="red">01</span><br>
-    TEMPORAL ANOMALIES: <span class="red">13</span><br>
-    MISSING RECORDS: <span class="red">61</span>
-  </div></div>
-  <div class="panel-heading" style="margin-top:30px">RECENT SYSTEM LOGS</div>
-  <div class="log"><div class="log-time">03:16:59</div>Новая запись обнаружена.</div>
-  <div class="log"><div class="log-time">03:17:00</div>Несоответствие временных данных.</div>
-  <div class="log"><div class="log-time">03:17:01</div>Обнаружено повторное обращение к субъекту.</div>
-  <div class="log"><div class="log-time">UNKNOWN</div><span class="red">[ЗАПИСЬ НЕ ИМЕЕТ ИСТОЧНИКА]</span></div>
-  <div class="log"><div class="log-time">03:17:13</div>Два визуальных идентификатора восстановлены. Источник изображений не совпадает с метаданными.</div>
-  <div class="card" style="margin-top:25px"><div class="card-title red">SYSTEM NOTICE</div><div class="card-meta">Некоторые записи могут содержать информацию о событиях, которые ещё не произошли в текущей временной линии.</div></div>
+  <div class="panel-description">ЦЕНТРАЛЬНЫЙ ИНДЕКС МУЛЬТИВСЕЛЕНСКОГО АРХИВА.<br>ЧАСТЬ ИНФОРМАЦИИ ПОВРЕЖДЕНА ИЛИ НЕДОСТУПНА.</div>
+  <div class="card"><div class="card-title">SYSTEM STATUS</div><div class="card-meta">DATABASE: PARTIALLY RECOVERED<br>KNOWN EARTHS: UNKNOWN<br>REGISTERED SUBJECTS: 6<br>LAST SYNCHRONIZATION: [DATA CORRUPTED]</div></div>
+  <div class="card"><div class="card-title red">SYSTEM MESSAGE</div><div class="card-meta">Архив не гарантирует достоверность сохранённых записей.<br>Некоторые сведения могли быть изменены после регистрации.</div></div>
+  <div class="card"><div class="card-title">RECENT ACTIVITY</div><div class="card-meta">[UNKNOWN] — INCOMING SIGNAL DETECTED<br>[UNKNOWN] — TEMPORAL CONFLICT<br>[UNKNOWN] — SUBJECT RECORD MODIFIED</div></div>
 </section>
-<section class="view" id="earth">
+
+<section class="view" id="earths">
   <div class="panel-heading">EARTH REGISTRY</div>
-  <div class="panel-description">Реестр обнаруженных пространственно-временных структур. Большая часть идентификаторов не поддаётся восстановлению.</div>
-  <div class="earth"><div><div class="earth-name">EARTH-001</div><div class="earth-description">Сведения отсутствуют.</div></div><div class="earth-status">UNKNOWN</div></div>
-  <div class="earth"><div><div class="earth-name">EARTH-006</div><div class="earth-description">Запись частично повреждена.</div></div><div class="earth-status">UNSTABLE</div></div>
-  <div class="earth"><div><div class="earth-name">EARTH-013</div><div class="earth-description">Источник идентификатора неизвестен.</div></div><div class="earth-status">UNKNOWN</div></div>
-  <div class="earth"><div><div class="earth-name">EARTH-061</div><div class="earth-description">Последнее соединение не завершено.</div></div><div class="earth-status">LOST</div></div>
-  <div class="earth"><div><div class="earth-name">EARTH-6161</div><div class="earth-description"><span class="red">[ДАННЫЕ ОТСУТСТВУЮТ]</span></div></div><div class="earth-status">RESTRICTED</div></div>
-  <div class="card"><div class="card-title">SEARCH RESULT</div><div class="card-meta">Найдено совпадений: 5<br>Уникальных идентификаторов: 5<br>Подтверждённых связей: 0</div></div>
+  <div class="panel-description">РЕЕСТР ОБНАРУЖЕННЫХ ВЕРСИЙ ЗЕМЛИ.</div>
+  <div class="earth"><div><div class="earth-name">EARTH-000</div><div class="earth-description">Основная линия наблюдения. Администратор: [ДАННЫЕ СКРЫТЫ].</div></div><div class="earth-status">STABLE?</div></div>
+  <div class="earth"><div><div class="earth-name">EARTH-013</div><div class="earth-description">Обнаружены повторяющиеся временные аномалии.</div></div><div class="earth-status">UNCONFIRMED</div></div>
+  <div class="earth"><div><div class="earth-name">EARTH-6161</div><div class="earth-description">Сведения о текущем состоянии отсутствуют.</div></div><div class="earth-status">NO SIGNAL</div></div>
+  <div class="earth"><div><div class="earth-name">EARTH-???</div><div class="earth-description">Запись существует, но идентификатор не читается.</div></div><div class="earth-status">CORRUPTED</div></div>
 </section>
+
 <section class="view" id="subjects">
   <div class="panel-heading">SUBJECT DATABASE</div>
-  <div class="panel-description">Каталог зарегистрированных субъектов. Некоторые записи могут относиться к одной и той же сущности.</div>
+  <div class="panel-description">ЗАРЕГИСТРИРОВАННЫЕ СУБЪЕКТЫ. ИНФОРМАЦИЯ МОЖЕТ БЫТЬ НЕПОЛНОЙ.</div>
 
   <div class="subject">
-    <img src="assets/postapocalyptic.png" alt="Post-apocalyptic Veigarchik">
-    <div class="subject-info"><div class="subject-id">SUBJECT // 6161</div><div class="subject-name">POST-APOCALYPTIC</div>
-      <div class="subject-description">Обнаружен после масштабного события. Единственный зарегистрированный выживший в соответствующей записи.</div>
-      <div class="subject-status">STATUS: ALIVE / UNKNOWN</div>
-      <button class="subject-more" onclick="toggleExtra('post-extra')">OPEN RECORD</button>
-      <div class="subject-extra" id="post-extra">SUBJECT RECORD:
-
-Последнее подтверждённое местоположение: UNKNOWN.
-Период наблюдения: 6161.
-
-Примечание:
-В некоторых документах субъект зарегистрирован до момента своего первого появления.
-
-[НЕСООТВЕТСТВИЕ ХРОНОЛОГИИ]</div>
-    </div>
-  </div>
-
-  <div class="subject">
-    <img src="assets/insane.png" alt="Insane Veigarchik">
-    <div class="subject-info"><div class="subject-id">SUBJECT // 013</div><div class="subject-name">INSANE</div>
-      <div class="subject-description">Наблюдаются нарушения восприятия. Субъект сообщает о голосах и воспоминаниях неизвестного происхождения.</div>
+    <img id="angry-image" data-jumpscare="angry" src="assets/angry.jpg" alt="Angry Veigarchik" title="НЕ НАЖИМАТЬ" role="button" tabindex="0" aria-label="Открыть запись ANGRY">
+    <div class="subject-info"><div class="subject-id">SUBJECT // 002</div><div class="subject-name">ANGRY</div>
+      <div class="subject-description">Субъект демонстрирует повышенную агрессию. В записях неоднократно упоминаются посторонние голоса и воспоминания, не принадлежащие субъекту.</div>
       <div class="subject-status">STATUS: UNSTABLE</div>
-      <button class="subject-more" onclick="toggleExtra('insane-extra')">OPEN RECORD</button>
-      <div class="subject-extra" id="insane-extra">SUBJECT RECORD:
+      <button class="subject-more" onclick="toggleExtra('angry-extra')">OPEN RECORD</button>
+      <div class="subject-extra" id="angry-extra">SUBJECT RECORD:
 
-Субъект неоднократно сообщал о присутствии неизвестных лиц.
-В нескольких случаях описанные события совпали с записями других субъектов.
-Субъект утверждает, что никогда не встречал их.
+Субъект утверждает, что слышит голоса других субъектов.
+Некоторые высказывания совпадают с фрагментами архивных записей, к которым субъект не имел доступа.
+
+RECOVERED MESSAGE:
+«ХВАТИТ СМОТРЕТЬ. Я ЗНАЮ, ЧТО ТЫ ТАМ».
 
 [ЗАПИСЬ ПРЕРВАНА]</div>
     </div>
   </div>
 
   <div class="subject">
-    <img src="assets/angry.jpg" alt="Angry Veigarchik" onclick="triggerJumpscare(this)" title="НЕ НАЖИМАТЬ">
-    <div class="subject-info"><div class="subject-id">SUBJECT // 009</div><div class="subject-name">ANGRY</div>
-      <div class="subject-description">Субъект демонстрирует выраженную раздражительность. Речь содержит частую ненормативную лексику; реакция на внешние раздражители непропорционально резкая.</div>
-      <div class="subject-status">STATUS: UNSTABLE</div>
-      <button class="subject-more" onclick="toggleExtra('angry-extra')">OPEN RECORD</button>
-      <div class="subject-extra" id="angry-extra">SUBJECT RECORD:
+    <img id="postapocalyptic-image" data-world-breach="true" src="assets/postapocalyptic.png" alt="Post-apocalyptic Veigarchik" title="НЕ НАРУШАТЬ ЦЕЛОСТНОСТЬ МИРА" role="button" tabindex="0" aria-label="Инициировать разрыв мира">
+    <div class="subject-info"><div class="subject-id">SUBJECT // 001</div><div class="subject-name">POST-APOCALYPTIC</div>
+      <div class="subject-description">Единственный подтверждённый субъект, переживший событие 6161. Его местонахождение после катастрофы неизвестно.</div>
+      <div class="subject-status" id="post-status">STATUS: ALIVE / UNKNOWN</div>
+      <button class="subject-more" onclick="toggleExtra('post-extra')">OPEN RECORD</button>
+      <div class="subject-extra" id="post-extra">SUBJECT RECORD:
 
-Субъект часто выражает недовольство в грубой форме.
-При попытке установить источник посторонних голосов реагирует агрессивно.
+Субъект был обнаружен после прекращения всех сигналов с EARTH-6161.
+Причина выживания неизвестна.
 
-RECOVERED MESSAGE:
-«ДА СКОЛЬКО МОЖНО УЖЕ ЭТОТ БРЕД ЧИТАТЬ, БЛЯТЬ?!»
+Последняя подтверждённая запись:
+«Я не знаю, сколько прошло времени. Здесь больше некому отвечать».
 
-Примечание оператора:
-Просьба не провоцировать субъекта повторными вопросами.
+Примечание:
+В нескольких независимых записях субъект указан как погибший.
+При этом его сообщения продолжают поступать.
+
 [КОНЕЦ ФРАГМЕНТА]</div>
     </div>
   </div>
@@ -210,27 +202,34 @@ RECOVERED MESSAGE:
   </div>
   <div class="card"><div class="card-title red">DATABASE WARNING</div><div class="card-meta">Количество субъектов не совпадает с количеством доступных записей.<br>Визуально восстановлено: 4 из 6.</div></div>
 </section>
+
 <section class="view" id="incident">
   <div class="panel-heading">INCIDENT 6161</div>
   <div class="locked-panel"><div class="locked-icon">[ ! ]</div><div class="locked-title">ACCESS RESTRICTED</div><div class="locked-text">ДАННЫЕ О СОБЫТИИ НЕ МОГУТ БЫТЬ ПРЕДСТАВЛЕНЫ В ТЕКУЩЕЙ ВЕРСИИ АРХИВА.<br><br>ПРИЧИНА: НАРУШЕНИЕ ЦЕЛОСТНОСТИ ВРЕМЕННОЙ ПОСЛЕДОВАТЕЛЬНОСТИ.</div></div>
   <div class="log"><div class="log-time">RECOVERED FRAGMENT</div>6161 — [НЕПОЛНАЯ ЗАПИСЬ]</div>
+  <div class="log" id="breach-log" style="display:none"><div class="log-time">INCIDENT // WORLD BREACH</div><span class="red">НАРУШЕНИЕ ЦЕЛОСТНОСТИ МИРА ЗАФИКСИРОВАНО.</span><br>Повторное обращение к субъекту: <span id="breach-count">1</span><br>Последнее сообщение: «ЭТО УЖЕ ПРОИСХОДИЛО»</div>
 </section>
+
 <section class="view" id="sync">
   <div class="panel-heading">SYNCHRONIZATION</div>
   <div class="locked-panel"><div class="locked-icon">[ ? ]</div><div class="locked-title">NO VALID DATA</div><div class="locked-text">ВОЗМОЖНОСТЬ СИНХРОНИЗАЦИИ НЕ ПОДТВЕРЖДЕНА.<br><br>ПОСЛЕДНИЙ ЗАПРОС СОДЕРЖАЛ 5 РАЗЛИЧНЫХ ИДЕНТИФИКАТОРОВ.<br><br>ОТВЕТ ПОЛУЧЕН: 1.</div></div>
 </section>
+
 <section class="view" id="protocol">
   <div class="panel-heading">COMMUNICATION PROTOCOL</div>
   <div class="locked-panel"><div class="locked-icon">[ X ]</div><div class="locked-title">PROTOCOL NOT FOUND</div><div class="locked-text">СИСТЕМА НЕ ОБНАРУЖИЛА ДОСТУПНОГО ПРОТОКОЛА СВЯЗИ.<br><br>ПРИ ЭТОМ ВХОДЯЩИЕ СИГНАЛЫ ПРОДОЛЖАЮТ ПОСТУПАТЬ.</div></div>
 </section>
+
 <section class="view" id="null">
   <div class="panel-heading">NULL DIRECTORY</div>
   <div class="locked-panel"><div class="locked-icon blink">013</div><div class="locked-title">DIRECTORY DOES NOT EXIST</div><div class="locked-text">УКАЗАННЫЙ РАЗДЕЛ НЕ ОБНАРУЖЕН.<br><br>ПРИ ЭТОМ ЗАПРОСЫ К НЕМУ БЫЛИ ЗАФИКСИРОВАНЫ.<br><br>КОЛИЧЕСТВО ЗАПРОСОВ: <span id="null-count">0</span></div></div>
 </section>
 </main>
 </div>
-<footer class="footer">V.M.A. // MULTIVERSAL RECORD SYSTEM<br>BUILD 6161.2<br><span class="blink">SOME RECORDS ARE NOT MEANT TO BE FOUND.</span></footer>
+
+<footer class="footer">V.M.A. // MULTIVERSAL RECORD SYSTEM<br>BUILD 6161.4<br><span class="blink">SOME RECORDS ARE NOT MEANT TO BE FOUND.</span></footer>
 </div>
+
 <script>
 function showView(id,button){
   document.querySelectorAll(".view").forEach(view=>view.classList.remove("active"));
@@ -243,7 +242,10 @@ function showView(id,button){
     document.getElementById("null-count").textContent=count;
   }
 }
-function toggleExtra(id){document.getElementById(id).classList.toggle("open")}
+
+function toggleExtra(id){
+  document.getElementById(id).classList.toggle("open");
+}
 
 // Каждая фотография получает собственный ритм покачивания.
 document.querySelectorAll("#subjects .subject img").forEach((img,index)=>{
@@ -251,35 +253,176 @@ document.querySelectorAll("#subjects .subject img").forEach((img,index)=>{
   img.style.setProperty("--sway-delay",(-index*0.61)+"s");
 });
 
+// ANGRY — JUMPSCARE
 function triggerJumpscare(image){
   if(document.querySelector(".jumpscare-overlay")) return;
+
   const overlay=document.createElement("div");
   overlay.className="jumpscare-overlay";
   overlay.setAttribute("role","dialog");
+  overlay.setAttribute("aria-modal","true");
   overlay.setAttribute("aria-label","ANGRY jumpscare");
+
   const enlarged=document.createElement("img");
-  enlarged.src=image.getAttribute("src");
+  enlarged.src=image.currentSrc || image.src;
   enlarged.alt="Angry Veigarchik";
+  enlarged.draggable=false;
+
   const message=document.createElement("div");
   message.className="jumpscare-message";
   message.textContent="ТЫ ЧЕГО УСТАВИЛСЯ?!";
+
   overlay.append(enlarged,message);
   document.body.appendChild(overlay);
   document.body.style.overflow="hidden";
+
+  let closed=false;
   const close=()=>{
-    if(!overlay.isConnected) return;
+    if(closed) return;
+    closed=true;
     overlay.remove();
     document.body.style.overflow="";
     document.removeEventListener("keydown",onKey);
   };
-  const onKey=(event)=>{if(event.key==="Escape") close()};
+
+  const onKey=(event)=>{
+    if(event.key==="Escape") close();
+  };
+
+  overlay.addEventListener("click",close);
   document.addEventListener("keydown",onKey);
-  overlay.addEventListener("click",close,{once:true});
-  window.setTimeout(close,1700);
+  window.setTimeout(close,1900);
 }
+
+// POST-APOCALYPTIC — WORLD BREACH
+function syncBreachRecord(){
+  const count=Number(localStorage.getItem("vma_world_breaches")||0);
+  const log=document.getElementById("breach-log");
+  const countNode=document.getElementById("breach-count");
+  const status=document.getElementById("post-status");
+
+  if(count>0){
+    if(log) log.style.display="block";
+    if(countNode) countNode.textContent=count;
+    if(status) status.textContent="STATUS: REALITY BREACH DETECTED";
+  }
+}
+
+function triggerWorldBreach(image){
+  if(document.querySelector(".jumpscare-overlay,.world-breach-overlay")) return;
+
+  const count=Number(localStorage.getItem("vma_world_breaches")||0)+1;
+  localStorage.setItem("vma_world_breaches",String(count));
+  syncBreachRecord();
+
+  const overlay=document.createElement("div");
+  overlay.className="world-breach-overlay";
+  overlay.setAttribute("role","dialog");
+  overlay.setAttribute("aria-modal","true");
+  overlay.setAttribute("aria-label","WORLD BREACH");
+
+  const top=document.createElement("div");
+  top.className="world-breach-top";
+  top.textContent="V.M.A. // КРИТИЧЕСКОЕ НАРУШЕНИЕ";
+
+  const enlarged=document.createElement("img");
+  enlarged.className="world-breach-image";
+  enlarged.src=image.currentSrc || image.src;
+  enlarged.alt="Post-apocalyptic Veigarchik";
+  enlarged.draggable=false;
+
+  const bottom=document.createElement("div");
+  bottom.className="world-breach-bottom";
+
+  const integrity=document.createElement("div");
+  integrity.className="world-breach-integrity";
+  integrity.textContent="WORLD INTEGRITY: 0%";
+
+  const message=document.createElement("div");
+  message.className="world-breach-message";
+
+  message.innerHTML=count===1
+    ? "ОБНАРУЖЕНА НЕСОВМЕСТИМОСТЬ ВРЕМЕННЫХ ЛИНИЙ<br>СУБЪЕКТ УЖЕ НАХОДИТСЯ В АРХИВЕ<br>НО СУБЪЕКТ ЕЩЁ НЕ БЫЛ ЗАРЕГИСТРИРОВАН"
+    : "ПРЕДУПРЕЖДЕНИЕ: ЭТО УЖЕ ПРОИСХОДИЛО<br>ПОВТОРНОЕ НАРУШЕНИЕ ЗАФИКСИРОВАНО<br>АРХИВ НЕ МОЖЕТ ГАРАНТИРОВАТЬ ЦЕЛОСТНОСТЬ РЕАЛЬНОСТИ";
+
+  bottom.append(integrity,message);
+  overlay.append(top,enlarged,bottom);
+  document.body.appendChild(overlay);
+  document.body.style.overflow="hidden";
+
+  let closed=false;
+
+  const close=()=>{
+    if(closed) return;
+    closed=true;
+
+    overlay.classList.add("closing");
+
+    window.setTimeout(()=>{
+      overlay.remove();
+      document.body.style.overflow="";
+    },650);
+
+    document.removeEventListener("keydown",onKey);
+  };
+
+  const onKey=(event)=>{
+    if(event.key==="Escape") close();
+  };
+
+  overlay.addEventListener("click",close);
+  document.addEventListener("keydown",onKey);
+  window.setTimeout(close,3600);
+}
+
+// Нажатие на POST-APOCALYPTIC.
+document.addEventListener("click",function(event){
+  const image=event.target.closest && event.target.closest('[data-world-breach="true"]');
+  if(!image) return;
+
+  event.preventDefault();
+  event.stopPropagation();
+  triggerWorldBreach(image);
+},true);
+
+// Поддержка Enter и Space для POST-APOCALYPTIC.
+document.addEventListener("keydown",function(event){
+  const image=event.target.closest && event.target.closest('[data-world-breach="true"]');
+
+  if(!image || (event.key!=="Enter" && event.key!==" ")) return;
+
+  event.preventDefault();
+  triggerWorldBreach(image);
+});
+
+syncBreachRecord();
+
+// Нажатие на ANGRY.
+document.addEventListener("click",function(event){
+  const image=event.target.closest && event.target.closest('[data-jumpscare="angry"]');
+  if(!image) return;
+
+  event.preventDefault();
+  event.stopPropagation();
+  triggerJumpscare(image);
+},true);
+
+// Поддержка Enter и Space для ANGRY.
+document.addEventListener("keydown",function(event){
+  const image=event.target.closest && event.target.closest('[data-jumpscare="angry"]');
+
+  if(!image || (event.key!=="Enter" && event.key!==" ")) return;
+
+  event.preventDefault();
+  triggerJumpscare(image);
+});
+
+// Счётчик посещений архива.
 let visits=Number(localStorage.getItem("vma_visits")||0)+1;
 localStorage.setItem("vma_visits",visits);
-document.getElementById("null-count").textContent=localStorage.getItem("vma_null_requests")||0;
+
+document.getElementById("null-count").textContent=
+  localStorage.getItem("vma_null_requests")||0;
 </script>
 </body>
 </html>
