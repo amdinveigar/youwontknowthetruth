@@ -4,7 +4,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>V.M.A. // MULTIVERSAL ARCHIVE</title>
 
 <style>
@@ -19,9 +18,7 @@
   --green: #638568;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -46,17 +43,13 @@ body::after {
   );
 }
 
-button {
-  font-family: inherit;
-}
+button { font-family: inherit; }
 
 .container {
   max-width: 1100px;
   margin: auto;
   padding: 25px 20px 60px;
 }
-
-/* HEADER */
 
 .header {
   border-bottom: 1px solid var(--line);
@@ -92,11 +85,7 @@ button {
   color: #666;
 }
 
-.connection span {
-  color: var(--green);
-}
-
-/* MAIN GRID */
+.connection span { color: var(--green); }
 
 .layout {
   display: grid;
@@ -139,27 +128,10 @@ button {
   background: #100606;
 }
 
-.nav-button:disabled {
-  color: #393030;
-  cursor: not-allowed;
-}
+.main-panel { min-width: 0; }
 
-.nav-button:disabled:hover {
-  border-color: transparent;
-  background: transparent;
-}
-
-.main-panel {
-  min-width: 0;
-}
-
-.view {
-  display: none;
-}
-
-.view.active {
-  display: block;
-}
+.view { display: none; }
+.view.active { display: block; }
 
 .panel-heading {
   color: #a52b2b;
@@ -176,8 +148,6 @@ button {
   line-height: 1.9;
   margin-bottom: 20px;
 }
-
-/* CARDS */
 
 .card {
   border: 1px solid var(--line);
@@ -199,17 +169,9 @@ button {
   line-height: 1.8;
 }
 
-.red {
-  color: var(--red);
-}
-
-.green {
-  color: var(--green);
-}
-
-.muted {
-  color: #555;
-}
+.red { color: var(--red); }
+.green { color: var(--green); }
+.muted { color: #555; }
 
 /* SUBJECTS */
 
@@ -231,9 +193,7 @@ button {
   filter: saturate(.8) contrast(1.1);
 }
 
-.subject-info {
-  min-width: 0;
-}
+.subject-info { min-width: 0; }
 
 .subject-id {
   color: var(--dim);
@@ -273,9 +233,7 @@ button {
   cursor: pointer;
 }
 
-.subject-more:hover {
-  background: #160808;
-}
+.subject-more:hover { background: #160808; }
 
 .subject-extra {
   display: none;
@@ -285,11 +243,10 @@ button {
   padding-top: 15px;
   font-size: 11px;
   line-height: 2;
+  white-space: pre-line;
 }
 
-.subject-extra.open {
-  display: block;
-}
+.subject-extra.open { display: block; }
 
 .text-subject {
   border: 1px solid var(--line);
@@ -384,8 +341,6 @@ button {
   font-size: 10px;
 }
 
-/* FOOTER */
-
 .footer {
   border-top: 1px solid var(--line);
   margin-top: 60px;
@@ -396,9 +351,7 @@ button {
   line-height: 2.2;
 }
 
-.blink {
-  animation: blink 4s infinite;
-}
+.blink { animation: blink 4s infinite; }
 
 @keyframes blink {
   0%, 94%, 96%, 100% { opacity: 1; }
@@ -406,545 +359,522 @@ button {
 }
 
 @media (max-width: 650px) {
-  .layout {
-    grid-template-columns: 1fr;
-  }
-
-  .sidebar {
-    position: relative;
-  }
-
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { position: relative; }
   .sidebar nav {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 4px;
   }
-
   .subject {
     grid-template-columns: 100px 1fr;
     gap: 12px;
   }
-
-  .subject-name {
-    font-size: 13px;
-  }
-
-  .connection {
-    gap: 8px;
-  }
+  .subject-name { font-size: 13px; }
+  .connection { gap: 8px; }
 }
 </style>
 </head>
 
 <body>
-
 <div class="container">
 
-  <header class="header">
-    <div class="system-label">
-      VEIGAR MULTIVERSAL ARCHIVE // V.M.A.
-    </div>
-
-    <h1 class="logo blink">V.M.A.</h1>
-
-    <div class="subtitle">
-      MULTIVERSAL RECORD SYSTEM<br>
-      BUILD: 6161.0<br>
-      SYSTEM ORIGIN: UNKNOWN
-    </div>
-
-    <div class="connection">
-      CONNECTION: <span>ESTABLISHED</span>
-      DATABASE: <span>PARTIALLY RECOVERED</span>
-      SECURITY: <span>UNSTABLE</span>
-    </div>
-  </header>
-
-  <div class="layout">
-
-    <!-- NAVIGATION -->
-
-    <aside class="sidebar">
-      <div class="sidebar-title">
-        DIRECTORY
-      </div>
-
-      <nav>
-        <button class="nav-button active"
-          onclick="showView('root', this)">
-          00 / ROOT
-        </button>
-
-        <button class="nav-button"
-          onclick="showView('earth', this)">
-          01 / EARTH REGISTRY
-        </button>
-
-        <button class="nav-button"
-          onclick="showView('subjects', this)">
-          02 / SUBJECTS
-        </button>
-
-        <button class="nav-button"
-          onclick="showView('incident', this)">
-          03 / INCIDENT 6161
-        </button>
-
-        <button class="nav-button"
-          onclick="showView('sync', this)">
-          04 / SYNCHRONIZATION
-        </button>
-
-        <button class="nav-button"
-          onclick="showView('protocol', this)">
-          05 / COMMUNICATION
-        </button>
-
-        <button class="nav-button"
-          onclick="showView('null', this)">
-          13 / NULL DIRECTORY
-        </button>
-      </nav>
-
-      <div class="card-meta" style="margin-top:20px">
-        SESSION ID: 6161<br>
-        ACCESS LEVEL: LIMITED<br>
-        VISITOR: UNREGISTERED
-      </div>
-    </aside>
-
-    <!-- CONTENT -->
-
-    <main class="main-panel">
-
-      <!-- ROOT -->
-
-      <section class="view active" id="root">
-        <div class="panel-heading">
-          ROOT DIRECTORY
-        </div>
-
-        <div class="panel-description">
-          Добро пожаловать в систему V.M.A.<br>
-          Часть информации была повреждена во время
-          последней синхронизации.
-          <br><br>
-          Рекомендуется изучить доступные записи
-          перед попыткой восстановления данных.
-        </div>
-
-        <div class="card">
-          <div class="card-title">DATABASE OVERVIEW</div>
-          <div class="card-meta">
-            REGISTERED EARTHS: <span class="red">UNKNOWN</span><br>
-            IDENTIFIED SUBJECTS: <span class="red">05</span><br>
-            ACTIVE CONNECTIONS: <span class="red">01</span><br>
-            TEMPORAL ANOMALIES: <span class="red">13</span><br>
-            MISSING RECORDS: <span class="red">61</span>
-          </div>
-        </div>
-
-        <div class="panel-heading" style="margin-top:30px">
-          RECENT SYSTEM LOGS
-        </div>
-
-        <div class="log">
-          <div class="log-time">03:16:59</div>
-          Новая запись обнаружена.
-        </div>
-
-        <div class="log">
-          <div class="log-time">03:17:00</div>
-          Несоответствие временных данных.
-        </div>
-
-        <div class="log">
-          <div class="log-time">03:17:01</div>
-          Обнаружено повторное обращение к субъекту.
-        </div>
-
-        <div class="log">
-          <div class="log-time">UNKNOWN</div>
-          <span class="red">[ЗАПИСЬ НЕ ИМЕЕТ ИСТОЧНИКА]</span>
-        </div>
-
-        <div class="card" style="margin-top:25px">
-          <div class="card-title red">
-            SYSTEM NOTICE
-          </div>
-          <div class="card-meta">
-            Некоторые записи могут содержать
-            информацию о событиях, которые ещё
-            не произошли в текущей временной линии.
-          </div>
-        </div>
-      </section>
-
-      <!-- EARTH REGISTRY -->
-
-      <section class="view" id="earth">
-        <div class="panel-heading">
-          EARTH REGISTRY
-        </div>
-
-        <div class="panel-description">
-          Реестр обнаруженных пространственно-временных
-          структур. Большая часть идентификаторов
-          не поддаётся восстановлению.
-        </div>
-
-        <div class="earth">
-          <div>
-            <div class="earth-name">EARTH-001</div>
-            <div class="earth-description">
-              Сведения отсутствуют.
-            </div>
-          </div>
-          <div class="earth-status">UNKNOWN</div>
-        </div>
-
-        <div class="earth">
-          <div>
-            <div class="earth-name">EARTH-006</div>
-            <div class="earth-description">
-              Запись частично повреждена.
-            </div>
-          </div>
-          <div class="earth-status">UNSTABLE</div>
-        </div>
-
-        <div class="earth">
-          <div>
-            <div class="earth-name">EARTH-013</div>
-            <div class="earth-description">
-              Источник идентификатора неизвестен.
-            </div>
-          </div>
-          <div class="earth-status">UNKNOWN</div>
-        </div>
-
-        <div class="earth">
-          <div>
-            <div class="earth-name">EARTH-061</div>
-            <div class="earth-description">
-              Последнее соединение не завершено.
-            </div>
-          </div>
-          <div class="earth-status">LOST</div>
-        </div>
-
-        <div class="earth">
-          <div>
-            <div class="earth-name">EARTH-6161</div>
-            <div class="earth-description">
-              <span class="red">[ДАННЫЕ ОТСУТСТВУЮТ]</span>
-            </div>
-          </div>
-          <div class="earth-status">RESTRICTED</div>
-        </div>
-
-        <div class="card">
-          <div class="card-title">
-            SEARCH RESULT
-          </div>
-          <div class="card-meta">
-            Найдено совпадений: 5<br>
-            Уникальных идентификаторов: 5<br>
-            Подтверждённых связей: 0
-          </div>
-        </div>
-      </section>
-
-      <!-- SUBJECT DATABASE -->
-
-      <section class="view" id="subjects">
-        <div class="panel-heading">
-          SUBJECT DATABASE
-        </div>
-
-        <div class="panel-description">
-          Каталог зарегистрированных субъектов.
-          Некоторые записи могут относиться
-          к одной и той же сущности.
-        </div>
-
-        <!-- POSTAPOCALYPTIC -->
-
-        <div class="subject">
-          <img src="assets/postapocalyptic.png"
-            alt="Subject 6161">
-
-          <div class="subject-info">
-            <div class="subject-id">
-              SUBJECT // 6161
-            </div>
-
-            <div class="subject-name">
-              POST-APOCALYPTIC
-            </div>
-
-            <div class="subject-description">
-              Обнаружен после масштабного события.
-              Единственный зарегистрированный
-              выживший в соответствующей записи.
-            </div>
-
-            <div class="subject-status">
-              STATUS: ALIVE / UNKNOWN
-            </div>
-
-            <button class="subject-more"
-              onclick="toggleExtra('post-extra')">
-              OPEN RECORD
-            </button>
-
-            <div class="subject-extra" id="post-extra">
-              SUBJECT RECORD:
-
-              Последнее подтверждённое местоположение:
-              UNKNOWN.
-
-              Период наблюдения:
-              6161.
-
-              Примечание:
-              В некоторых документах субъект
-              зарегистрирован до момента своего
-              первого появления.
-
-              [НЕСООТВЕТСТВИЕ ХРОНОЛОГИИ]
-            </div>
-          </div>
-        </div>
-
-        <!-- INSANE -->
-
-        <div class="subject">
-          <img src="assets/insane.png"
-            alt="Subject 013">
-
-          <div class="subject-info">
-            <div class="subject-id">
-              SUBJECT // 013
-            </div>
-
-            <div class="subject-name">
-              INSANE
-            </div>
-
-            <div class="subject-description">
-              Наблюдаются нарушения восприятия.
-              Субъект сообщает о голосах
-              и воспоминаниях неизвестного происхождения.
-            </div>
-
-            <div class="subject-status">
-              STATUS: UNSTABLE
-            </div>
-
-            <button class="subject-more"
-              onclick="toggleExtra('insane-extra')">
-              OPEN RECORD
-            </button>
-
-            <div class="subject-extra" id="insane-extra">
-              SUBJECT RECORD:
-
-              Субъект неоднократно сообщал
-              о присутствии неизвестных лиц.
-
-              В нескольких случаях описанные события
-              совпали с записями других субъектов.
-
-              Субъект утверждает, что никогда
-              не встречал их.
-
-              [ЗАПИСЬ ПРЕРВАНА]
-            </div>
-          </div>
-        </div>
-
-        <!-- INFECTED -->
-
-        <div class="text-subject">
-          <div class="subject-id">SUBJECT // 006</div>
-          <h3>INFECTED</h3>
-          <p>
-            Зафиксированы необъяснимые изменения
-            физиологических показателей.
-            Происхождение изменений неизвестно.
-          </p>
-          <div class="subject-status">
-            STATUS: UNCONFIRMED
-          </div>
-        </div>
-
-        <!-- SAD -->
-
-        <div class="text-subject">
-          <div class="subject-id">SUBJECT // 003</div>
-          <h3>SAD</h3>
-          <p>
-            Субъект описывает повторяющийся сон.
-            Содержание сна содержит события,
-            не зарегистрированные в его временной линии.
-          </p>
-          <div class="subject-status">
-            STATUS: ISOLATED
-          </div>
-        </div>
-
-        <!-- ANGRY -->
-
-        <div class="text-subject">
-          <div class="subject-id">SUBJECT // 009</div>
-          <h3>ANGRY</h3>
-          <p>
-            Субъект сообщает о посторонних голосах.
-            Реакция на них становится агрессивной.
-            Источник сигналов не установлен.
-          </p>
-          <div class="subject-status">
-            STATUS: UNSTABLE
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-title red">
-            DATABASE WARNING
-          </div>
-          <div class="card-meta">
-            Количество субъектов не совпадает
-            с количеством доступных записей.
-          </div>
-        </div>
-      </section>
-
-      <!-- INCIDENT 6161 -->
-
-      <section class="view" id="incident">
-        <div class="panel-heading">
-          INCIDENT 6161
-        </div>
-
-        <div class="locked-panel">
-          <div class="locked-icon">[ ! ]</div>
-          <div class="locked-title">
-            ACCESS RESTRICTED
-          </div>
-          <div class="locked-text">
-            ДАННЫЕ О СОБЫТИИ НЕ МОГУТ БЫТЬ
-            ПРЕДСТАВЛЕНЫ В ТЕКУЩЕЙ ВЕРСИИ АРХИВА.
-
-            <br><br>
-
-            ПРИЧИНА: НАРУШЕНИЕ ЦЕЛОСТНОСТИ
-            ВРЕМЕННОЙ ПОСЛЕДОВАТЕЛЬНОСТИ.
-          </div>
-        </div>
-
-        <div class="log">
-          <div class="log-time">RECOVERED FRAGMENT</div>
-          6161 — [НЕПОЛНАЯ ЗАПИСЬ]
-        </div>
-      </section>
-
-      <!-- SYNCHRONIZATION -->
-
-      <section class="view" id="sync">
-        <div class="panel-heading">
-          SYNCHRONIZATION
-        </div>
-
-        <div class="locked-panel">
-          <div class="locked-icon">[ ? ]</div>
-          <div class="locked-title">
-            NO VALID DATA
-          </div>
-          <div class="locked-text">
-            ВОЗМОЖНОСТЬ СИНХРОНИЗАЦИИ
-            НЕ ПОДТВЕРЖДЕНА.
-
-            <br><br>
-
-            ПОСЛЕДНИЙ ЗАПРОС СОДЕРЖАЛ
-            5 РАЗЛИЧНЫХ ИДЕНТИФИКАТОРОВ.
-
-            <br><br>
-
-            ОТВЕТ ПОЛУЧЕН: 1.
-          </div>
-        </div>
-      </section>
-
-      <!-- COMMUNICATION -->
-
-      <section class="view" id="protocol">
-        <div class="panel-heading">
-          COMMUNICATION PROTOCOL
-        </div>
-
-        <div class="locked-panel">
-          <div class="locked-icon">[ X ]</div>
-          <div class="locked-title">
-            PROTOCOL NOT FOUND
-          </div>
-          <div class="locked-text">
-            СИСТЕМА НЕ ОБНАРУЖИЛА
-            ДОСТУПНОГО ПРОТОКОЛА СВЯЗИ.
-
-            <br><br>
-
-            ПРИ ЭТОМ ВХОДЯЩИЕ СИГНАЛЫ
-            ПРОДОЛЖАЮТ ПОСТУПАТЬ.
-          </div>
-        </div>
-      </section>
-
-      <!-- NULL DIRECTORY -->
-
-      <section class="view" id="null">
-        <div class="panel-heading">
-          NULL DIRECTORY
-        </div>
-
-        <div class="locked-panel">
-          <div class="locked-icon blink">013</div>
-
-          <div class="locked-title">
-            DIRECTORY DOES NOT EXIST
-          </div>
-
-          <div class="locked-text">
-            УКАЗАННЫЙ РАЗДЕЛ НЕ ОБНАРУЖЕН.
-
-            <br><br>
-
-            ПРИ ЭТОМ ЗАПРОСЫ К НЕМУ
-            БЫЛИ ЗАФИКСИРОВАНЫ.
-
-            <br><br>
-
-            КОЛИЧЕСТВО ЗАПРОСОВ:
-            <span id="null-count">0</span>
-          </div>
-        </div>
-      </section>
-
-    </main>
+<header class="header">
+  <div class="system-label">
+    VEIGAR MULTIVERSAL ARCHIVE // V.M.A.
   </div>
 
-  <footer class="footer">
-    V.M.A. // MULTIVERSAL RECORD SYSTEM<br>
-    BUILD 6161.0<br>
-    <span class="blink">SOME RECORDS ARE NOT MEANT TO BE FOUND.</span>
-  </footer>
+  <h1 class="logo blink">V.M.A.</h1>
+
+  <div class="subtitle">
+    MULTIVERSAL RECORD SYSTEM<br>
+    BUILD: 6161.1<br>
+    SYSTEM ORIGIN: UNKNOWN
+  </div>
+
+  <div class="connection">
+    CONNECTION: <span>ESTABLISHED</span>
+    DATABASE: <span>PARTIALLY RECOVERED</span>
+    SECURITY: <span>UNSTABLE</span>
+  </div>
+</header>
+
+<div class="layout">
+
+<aside class="sidebar">
+  <div class="sidebar-title">DIRECTORY</div>
+
+  <nav>
+    <button class="nav-button active"
+      onclick="showView('root', this)">00 / ROOT</button>
+
+    <button class="nav-button"
+      onclick="showView('earth', this)">01 / EARTH REGISTRY</button>
+
+    <button class="nav-button"
+      onclick="showView('subjects', this)">02 / SUBJECTS</button>
+
+    <button class="nav-button"
+      onclick="showView('incident', this)">03 / INCIDENT 6161</button>
+
+    <button class="nav-button"
+      onclick="showView('sync', this)">04 / SYNCHRONIZATION</button>
+
+    <button class="nav-button"
+      onclick="showView('protocol', this)">05 / COMMUNICATION</button>
+
+    <button class="nav-button"
+      onclick="showView('null', this)">13 / NULL DIRECTORY</button>
+  </nav>
+
+  <div class="card-meta" style="margin-top:20px">
+    SESSION ID: 6161<br>
+    ACCESS LEVEL: LIMITED<br>
+    VISITOR: UNREGISTERED
+  </div>
+</aside>
+
+<main class="main-panel">
+
+<!-- ROOT -->
+
+<section class="view active" id="root">
+  <div class="panel-heading">ROOT DIRECTORY</div>
+
+  <div class="panel-description">
+    Добро пожаловать в систему V.M.A.<br>
+    Часть информации была повреждена во время
+    последней синхронизации.
+    <br><br>
+    Рекомендуется изучить доступные записи
+    перед попыткой восстановления данных.
+  </div>
+
+  <div class="card">
+    <div class="card-title">DATABASE OVERVIEW</div>
+    <div class="card-meta">
+      REGISTERED EARTHS: <span class="red">UNKNOWN</span><br>
+      IDENTIFIED SUBJECTS: <span class="red">06</span><br>
+      ACTIVE CONNECTIONS: <span class="red">01</span><br>
+      TEMPORAL ANOMALIES: <span class="red">13</span><br>
+      MISSING RECORDS: <span class="red">61</span>
+    </div>
+  </div>
+
+  <div class="panel-heading" style="margin-top:30px">
+    RECENT SYSTEM LOGS
+  </div>
+
+  <div class="log">
+    <div class="log-time">03:16:59</div>
+    Новая запись обнаружена.
+  </div>
+
+  <div class="log">
+    <div class="log-time">03:17:00</div>
+    Несоответствие временных данных.
+  </div>
+
+  <div class="log">
+    <div class="log-time">03:17:01</div>
+    Обнаружено повторное обращение к субъекту.
+  </div>
+
+  <div class="log">
+    <div class="log-time">UNKNOWN</div>
+    <span class="red">[ЗАПИСЬ НЕ ИМЕЕТ ИСТОЧНИКА]</span>
+  </div>
+
+  <div class="log">
+    <div class="log-time">03:17:13</div>
+    Два визуальных идентификатора восстановлены.
+    Источник изображений не совпадает с метаданными.
+  </div>
+
+  <div class="card" style="margin-top:25px">
+    <div class="card-title red">SYSTEM NOTICE</div>
+    <div class="card-meta">
+      Некоторые записи могут содержать информацию
+      о событиях, которые ещё не произошли
+      в текущей временной линии.
+    </div>
+  </div>
+</section>
+
+<!-- EARTH REGISTRY -->
+
+<section class="view" id="earth">
+  <div class="panel-heading">EARTH REGISTRY</div>
+
+  <div class="panel-description">
+    Реестр обнаруженных пространственно-временных
+    структур. Большая часть идентификаторов
+    не поддаётся восстановлению.
+  </div>
+
+  <div class="earth">
+    <div>
+      <div class="earth-name">EARTH-001</div>
+      <div class="earth-description">Сведения отсутствуют.</div>
+    </div>
+    <div class="earth-status">UNKNOWN</div>
+  </div>
+
+  <div class="earth">
+    <div>
+      <div class="earth-name">EARTH-006</div>
+      <div class="earth-description">Запись частично повреждена.</div>
+    </div>
+    <div class="earth-status">UNSTABLE</div>
+  </div>
+
+  <div class="earth">
+    <div>
+      <div class="earth-name">EARTH-013</div>
+      <div class="earth-description">Источник идентификатора неизвестен.</div>
+    </div>
+    <div class="earth-status">UNKNOWN</div>
+  </div>
+
+  <div class="earth">
+    <div>
+      <div class="earth-name">EARTH-061</div>
+      <div class="earth-description">Последнее соединение не завершено.</div>
+    </div>
+    <div class="earth-status">LOST</div>
+  </div>
+
+  <div class="earth">
+    <div>
+      <div class="earth-name">EARTH-6161</div>
+      <div class="earth-description">
+        <span class="red">[ДАННЫЕ ОТСУТСТВУЮТ]</span>
+      </div>
+    </div>
+    <div class="earth-status">RESTRICTED</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">SEARCH RESULT</div>
+    <div class="card-meta">
+      Найдено совпадений: 5<br>
+      Уникальных идентификаторов: 5<br>
+      Подтверждённых связей: 0
+    </div>
+  </div>
+</section>
+
+<!-- SUBJECT DATABASE -->
+
+<section class="view" id="subjects">
+  <div class="panel-heading">SUBJECT DATABASE</div>
+
+  <div class="panel-description">
+    Каталог зарегистрированных субъектов.
+    Некоторые записи могут относиться
+    к одной и той же сущности.
+  </div>
+
+  <!-- POSTAPOCALYPTIC -->
+
+  <div class="subject">
+    <img src="assets/postapocalyptic.png"
+      alt="Post-apocalyptic Veigarchik">
+
+    <div class="subject-info">
+      <div class="subject-id">SUBJECT // 6161</div>
+      <div class="subject-name">POST-APOCALYPTIC</div>
+
+      <div class="subject-description">
+        Обнаружен после масштабного события.
+        Единственный зарегистрированный
+        выживший в соответствующей записи.
+      </div>
+
+      <div class="subject-status">STATUS: ALIVE / UNKNOWN</div>
+
+      <button class="subject-more"
+        onclick="toggleExtra('post-extra')">
+        OPEN RECORD
+      </button>
+
+      <div class="subject-extra" id="post-extra">
+SUBJECT RECORD:
+
+Последнее подтверждённое местоположение: UNKNOWN.
+Период наблюдения: 6161.
+
+Примечание:
+В некоторых документах субъект зарегистрирован
+до момента своего первого появления.
+
+[НЕСООТВЕТСТВИЕ ХРОНОЛОГИИ]
+      </div>
+    </div>
+  </div>
+
+  <!-- INSANE -->
+
+  <div class="subject">
+    <img src="assets/insane.png"
+      alt="Insane Veigarchik">
+
+    <div class="subject-info">
+      <div class="subject-id">SUBJECT // 013</div>
+      <div class="subject-name">INSANE</div>
+
+      <div class="subject-description">
+        Наблюдаются нарушения восприятия.
+        Субъект сообщает о голосах
+        и воспоминаниях неизвестного происхождения.
+      </div>
+
+      <div class="subject-status">STATUS: UNSTABLE</div>
+
+      <button class="subject-more"
+        onclick="toggleExtra('insane-extra')">
+        OPEN RECORD
+      </button>
+
+      <div class="subject-extra" id="insane-extra">
+SUBJECT RECORD:
+
+Субъект неоднократно сообщал о присутствии
+неизвестных лиц.
+
+В нескольких случаях описанные события
+совпали с записями других субъектов.
+
+Субъект утверждает, что никогда не встречал их.
+
+[ЗАПИСЬ ПРЕРВАНА]
+      </div>
+    </div>
+  </div>
+
+  <!-- ANGRY -->
+
+  <div class="subject">
+    <img src="assets/angry.webp"
+      alt="Angry Veigarchik">
+
+    <div class="subject-info">
+      <div class="subject-id">SUBJECT // 009</div>
+      <div class="subject-name">ANGRY</div>
+
+      <div class="subject-description">
+        Субъект демонстрирует выраженную
+        раздражительность. Речь содержит частую
+        ненормативную лексику; реакция на внешние
+        раздражители непропорционально резкая.
+      </div>
+
+      <div class="subject-status">STATUS: UNSTABLE</div>
+
+      <button class="subject-more"
+        onclick="toggleExtra('angry-extra')">
+        OPEN RECORD
+      </button>
+
+      <div class="subject-extra" id="angry-extra">
+SUBJECT RECORD:
+
+Субъект часто выражает недовольство в грубой форме.
+
+При попытке установить источник посторонних
+голосов реагирует агрессивно.
+
+RECOVERED MESSAGE:
+«ДА СКОЛЬКО МОЖНО УЖЕ ЭТОТ БРЕД ЧИТАТЬ, БЛЯТЬ?!»
+
+Примечание оператора:
+Просьба не провоцировать субъекта повторными вопросами.
+
+[КОНЕЦ ФРАГМЕНТА]
+      </div>
+    </div>
+  </div>
+
+  <!-- SAGE -->
+
+  <div class="subject">
+    <img src="assets/sage.webp"
+      alt="Sage Veigarchik">
+
+    <div class="subject-info">
+      <div class="subject-id">SUBJECT // SAGE</div>
+      <div class="subject-name">SAGE</div>
+
+      <div class="subject-description">
+        Субъект использует сложную, архаичную
+        манеру речи. Склонен к пространным
+        рассуждениям, притчам и формулировкам,
+        смысл коих не всегда удаётся установить
+        с первого прочтения.
+      </div>
+
+      <div class="subject-status">STATUS: ACTIVE / UNCONFIRMED</div>
+
+      <button class="subject-more"
+        onclick="toggleExtra('sage-extra')">
+        OPEN RECORD
+      </button>
+
+      <div class="subject-extra" id="sage-extra">
+SUBJECT RECORD:
+
+Субъект неоднократно упоминал события,
+сведения о коих отсутствуют в доступных
+хронологических сводках.
+
+RECOVERED MESSAGE:
+«Ибо не всякий, кто узрел начало пути,
+ведает о конце его; а иной, достигнув конца,
+обнаруживает, что отродясь с места не сходил».
+
+Примечание:
+При расшифровке одной из записей обнаружено,
+что субъект ответил на вопрос за 11 минут
+до его отправки.
+
+[ВРЕМЕННАЯ МЕТКА НЕ ПОДТВЕРЖДЕНА]
+      </div>
+    </div>
+  </div>
+
+  <!-- INFECTED -->
+
+  <div class="text-subject">
+    <div class="subject-id">SUBJECT // 006</div>
+    <h3>INFECTED</h3>
+    <p>
+      Зафиксированы необъяснимые изменения
+      физиологических показателей.
+      Происхождение изменений неизвестно.
+    </p>
+    <div class="subject-status">STATUS: UNCONFIRMED</div>
+  </div>
+
+  <!-- SAD -->
+
+  <div class="text-subject">
+    <div class="subject-id">SUBJECT // 003</div>
+    <h3>SAD</h3>
+    <p>
+      Субъект описывает повторяющийся сон.
+      Содержание сна содержит события,
+      не зарегистрированные в его временной линии.
+    </p>
+    <div class="subject-status">STATUS: ISOLATED</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title red">DATABASE WARNING</div>
+    <div class="card-meta">
+      Количество субъектов не совпадает
+      с количеством доступных записей.<br>
+      Визуально восстановлено: 4 из 6.
+    </div>
+  </div>
+</section>
+
+<!-- INCIDENT 6161 -->
+
+<section class="view" id="incident">
+  <div class="panel-heading">INCIDENT 6161</div>
+
+  <div class="locked-panel">
+    <div class="locked-icon">[ ! ]</div>
+    <div class="locked-title">ACCESS RESTRICTED</div>
+
+    <div class="locked-text">
+      ДАННЫЕ О СОБЫТИИ НЕ МОГУТ БЫТЬ
+      ПРЕДСТАВЛЕНЫ В ТЕКУЩЕЙ ВЕРСИИ АРХИВА.
+      <br><br>
+      ПРИЧИНА: НАРУШЕНИЕ ЦЕЛОСТНОСТИ
+      ВРЕМЕННОЙ ПОСЛЕДОВАТЕЛЬНОСТИ.
+    </div>
+  </div>
+
+  <div class="log">
+    <div class="log-time">RECOVERED FRAGMENT</div>
+    6161 — [НЕПОЛНАЯ ЗАПИСЬ]
+  </div>
+</section>
+
+<!-- SYNCHRONIZATION -->
+
+<section class="view" id="sync">
+  <div class="panel-heading">SYNCHRONIZATION</div>
+
+  <div class="locked-panel">
+    <div class="locked-icon">[ ? ]</div>
+    <div class="locked-title">NO VALID DATA</div>
+
+    <div class="locked-text">
+      ВОЗМОЖНОСТЬ СИНХРОНИЗАЦИИ
+      НЕ ПОДТВЕРЖДЕНА.
+      <br><br>
+      ПОСЛЕДНИЙ ЗАПРОС СОДЕРЖАЛ
+      5 РАЗЛИЧНЫХ ИДЕНТИФИКАТОРОВ.
+      <br><br>
+      ОТВЕТ ПОЛУЧЕН: 1.
+    </div>
+  </div>
+</section>
+
+<!-- COMMUNICATION -->
+
+<section class="view" id="protocol">
+  <div class="panel-heading">COMMUNICATION PROTOCOL</div>
+
+  <div class="locked-panel">
+    <div class="locked-icon">[ X ]</div>
+    <div class="locked-title">PROTOCOL NOT FOUND</div>
+
+    <div class="locked-text">
+      СИСТЕМА НЕ ОБНАРУЖИЛА
+      ДОСТУПНОГО ПРОТОКОЛА СВЯЗИ.
+      <br><br>
+      ПРИ ЭТОМ ВХОДЯЩИЕ СИГНАЛЫ
+      ПРОДОЛЖАЮТ ПОСТУПАТЬ.
+    </div>
+  </div>
+</section>
+
+<!-- NULL DIRECTORY -->
+
+<section class="view" id="null">
+  <div class="panel-heading">NULL DIRECTORY</div>
+
+  <div class="locked-panel">
+    <div class="locked-icon blink">013</div>
+    <div class="locked-title">DIRECTORY DOES NOT EXIST</div>
+
+    <div class="locked-text">
+      УКАЗАННЫЙ РАЗДЕЛ НЕ ОБНАРУЖЕН.
+      <br><br>
+      ПРИ ЭТОМ ЗАПРОСЫ К НЕМУ
+      БЫЛИ ЗАФИКСИРОВАНЫ.
+      <br><br>
+      КОЛИЧЕСТВО ЗАПРОСОВ:
+      <span id="null-count">0</span>
+    </div>
+  </div>
+</section>
+
+</main>
+</div>
+
+<footer class="footer">
+  V.M.A. // MULTIVERSAL RECORD SYSTEM<br>
+  BUILD 6161.1<br>
+  <span class="blink">SOME RECORDS ARE NOT MEANT TO BE FOUND.</span>
+</footer>
 
 </div>
 
 <script>
-/* NAVIGATION */
-
 function showView(id, button) {
   document.querySelectorAll(".view").forEach(view => {
     view.classList.remove("active");
@@ -970,14 +900,10 @@ function showView(id, button) {
   }
 }
 
-/* SUBJECT RECORDS */
-
 function toggleExtra(id) {
   const element = document.getElementById(id);
   element.classList.toggle("open");
 }
-
-/* VISIT COUNTER */
 
 let visits = Number(
   localStorage.getItem("vma_visits") || 0
@@ -987,11 +913,8 @@ visits++;
 
 localStorage.setItem("vma_visits", visits);
 
-/* NULL DIRECTORY COUNTER */
-
 document.getElementById("null-count").textContent =
   localStorage.getItem("vma_null_requests") || 0;
-
 </script>
 
 </body>
